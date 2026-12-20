@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Запчасти из Китая под заказ для организаций: расчёт по артикулу</title>
+<meta name="description" content="Линейные направляющие, пневматика, подшипники, вентиляторы и электроника из Китая под заказ. Оригинал или аналог. Пришлите артикул, мы посчитаем цену, срок и доставку.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#14202B">
+<link rel="icon" href="/favicon.ico?v=2" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2">
+<style>
+:root{--bg:#F4F6F8;--card:#fff;--ink:#14202B;--steel:#2E4A62;--mut:#5B6B79;--line:#DCE2E8;--acc:#E8590C;--acc2:#C94A06;--ok:#1E7A4B}
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:16px;line-height:1.55;overflow-x:hidden}
+a{color:var(--steel)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+h1{font-size:clamp(28px,6.4vw,46px);line-height:1.12;letter-spacing:-.01em}
+h2{font-size:clamp(22px,4.8vw,32px);line-height:1.2;letter-spacing:-.005em}
+h3{font-size:17px;line-height:1.3}
+.lead{font-size:clamp(16px,2.4vw,19px);color:#2A3946;max-width:56ch;margin-top:16px}
+.small{font-size:13px;line-height:1.45;color:var(--mut)}
+section{padding:44px 0}
+@media(min-width:768px){section{padding:72px 0}}
+
+/* шапка */
+.top{background:var(--ink);color:#fff}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px}
+.brand{font-weight:700;font-size:15px;letter-spacing:.01em}
+.top a.call{color:#fff;font-size:14px;border:1px solid rgba(255,255,255,.4);border-radius:8px;padding:8px 14px;text-decoration:none;white-space:nowrap}
+.top a.call:hover{background:rgba(255,255,255,.1)}
+
+/* кнопки */
+.btn{display:inline-block;border:0;border-radius:10px;padding:15px 24px;font:inherit;font-weight:700;font-size:16px;line-height:1.2;cursor:pointer;text-decoration:none;text-align:center}
+.btn--acc{background:var(--acc);color:#fff}
+.btn--acc:hover{background:var(--acc2)}
+.btn--line{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.btn--line:hover{background:var(--ink);color:#fff}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+
+/* первый экран */
+.hero{background:linear-gradient(180deg,#fff 0%,var(--bg) 100%);padding:36px 0 44px}
+@media(min-width:768px){.hero{padding:64px 0 72px}}
+.hero .grid{display:grid;gap:32px;align-items:center}
+@media(min-width:900px){.hero .grid{grid-template-columns:1.15fr .85fr}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chip{font-size:13px;background:#E8EEF3;color:var(--steel);border-radius:999px;padding:6px 12px}
+.vis{background:var(--ink);border-radius:18px;padding:22px;color:#fff}
+.vis svg{display:block;width:100%;height:auto}
+.vis .cap{margin-top:14px;font-size:14px;color:#C5D2DE}
+
+/* карточки и сетки */
+.cards{display:grid;gap:14px;margin-top:28px}
+@media(min-width:640px){.cards{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:960px){.cards{grid-template-columns:repeat(3,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.card p{margin-top:8px;color:#2A3946;font-size:15px}
+.card .brands{margin-top:10px;font-size:13px;color:var(--mut)}
+.two{display:grid;gap:14px;margin-top:28px}
+@media(min-width:768px){.two{grid-template-columns:1fr 1fr}}
+.steps{display:grid;gap:14px;margin-top:28px;counter-reset:s}
+@media(min-width:768px){.steps{grid-template-columns:repeat(4,1fr)}}
+.step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;counter-increment:s}
+.step:before{content:counter(s);display:block;width:32px;height:32px;border-radius:50%;background:var(--ink);color:#fff;text-align:center;line-height:32px;font-weight:700;margin-bottom:12px}
+.step p{margin-top:6px;font-size:15px;color:#2A3946}
+.dark{background:var(--ink);color:#fff}
+.dark .small{color:#B7C4D0}
+
+/* опрос */
+.quiz{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;margin-top:26px;box-shadow:0 10px 30px rgba(20,32,43,.06)}
+@media(min-width:768px){.quiz{padding:34px}}
+.prog{height:6px;background:#E8EEF3;border-radius:6px;overflow:hidden}
+.prog i{display:block;height:100%;width:33%;background:var(--acc);transition:width .25s}
+.qstep{margin-top:20px}
+.qstep[hidden]{display:none}
+.qt{font-weight:700;font-size:19px;line-height:1.3}
+.opts{display:grid;gap:10px;margin-top:14px}
+@media(min-width:640px){.opts{grid-template-columns:1fr 1fr}}
+.opt{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;background:#fff}
+.opt:hover{border-color:var(--steel)}
+.opt input{margin-top:3px;accent-color:var(--acc)}
+.opt:has(input:checked){border-color:var(--acc);background:#FFF4EC}
+label.f{display:block;margin-top:14px;font-size:14px;font-weight:600}
+input[type=text],textarea{width:100%;margin-top:6px;border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;font:inherit;background:#fff;color:var(--ink)}
+textarea{min-height:92px;resize:vertical}
+input.bad,textarea.bad{border-color:#C2261A}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px;align-items:center}
+.check{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:13px;line-height:1.45;color:#2A3946;cursor:pointer}
+.check input{margin-top:2px;accent-color:var(--acc);flex:none}
+.note{min-height:20px;margin-top:12px;font-size:14px;color:var(--mut)}
+.note.err{color:#C2261A}
+.done{margin-top:6px}
+.done h3{font-size:21px}
+.done p{margin-top:10px}
+.trap{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+
+/* частые вопросы */
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-top:10px}
+summary{cursor:pointer;font-weight:700}
+details p{margin-top:10px;color:#2A3946;font-size:15px}
+
+/* окно с чек-листом */
+.modal{position:fixed;inset:0;background:rgba(20,32,43,.6);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
+.modal[hidden]{display:none}
+.box{background:#fff;border-radius:16px;max-width:520px;width:100%;max-height:92vh;overflow:auto;padding:26px;position:relative}
+.x{position:absolute;right:10px;top:8px;border:0;background:none;font-size:28px;line-height:1;cursor:pointer;color:var(--mut);padding:6px 10px}
+.cl{margin:12px 0 0 20px}
+.cl li{margin-top:7px;font-size:15px}
+footer{padding:32px 0 48px;background:#fff;border-top:1px solid var(--line)}
+footer .small{margin-top:6px}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand">Запчасти из Китая под заказ</div>
+    <a class="call" href="#call">Заказать звонок</a>
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <h1>Комплектующие из Китая под заказ для организаций</h1>
+        <p class="lead">Линейные направляющие, пневматика, подшипники, вентиляторы, электроника. Пришлите артикул или фото шильдика, мы посчитаем цену, срок и доставку. Оригинал или аналог на выбор.</p>
+        <div class="chips">
+          <span class="chip">Для юрлиц и ИП</span>
+          <span class="chip">Под артикул</span>
+          <span class="chip">Оригинал или аналог</span>
+          <span class="chip">Ответ в Telegram или по телефону</span>
+        </div>
+        <div class="cta">
+          <a class="btn btn--acc" href="#quiz" data-go="quiz">Рассчитать стоимость</a>
+          <button class="btn btn--line" type="button" data-open="magnet">Получить чек-лист заявки</button>
+        </div>
+      </div>
+      <div class="vis" aria-hidden="true">
+        <svg viewBox="0 0 420 230" role="img" focusable="false">
+          <rect x="0" y="0" width="420" height="230" rx="10" fill="#1B2D3C"/>
+          <g stroke="#3C5A74" stroke-width="2" fill="none">
+            <path d="M40 150 C 120 60, 300 60, 380 150" stroke-dasharray="6 7"/>
+          </g>
+          <circle cx="40" cy="150" r="10" fill="#E8590C"/>
+          <circle cx="380" cy="150" r="10" fill="#E8590C"/>
+          <text x="40" y="184" fill="#C5D2DE" font-size="14" text-anchor="middle">Китай</text>
+          <text x="380" y="184" fill="#C5D2DE" font-size="14" text-anchor="middle">Россия</text>
+          <!-- рельс и каретка -->
+          <rect x="120" y="92" width="180" height="14" rx="3" fill="#8FA5B8"/>
+          <rect x="120" y="106" width="180" height="5" fill="#5F7A92"/>
+          <rect x="178" y="70" width="64" height="26" rx="4" fill="#E8590C"/>
+          <circle cx="190" cy="83" r="3" fill="#14202B"/><circle cx="230" cy="83" r="3" fill="#14202B"/>
+          <g fill="#14202B"><circle cx="138" cy="99" r="2"/><circle cx="170" cy="99" r="2"/><circle cx="250" cy="99" r="2"/><circle cx="282" cy="99" r="2"/></g>
+          <text x="210" y="30" fill="#fff" font-size="15" text-anchor="middle" font-weight="700">THK HSR25 · 4 шт</text>
+          <text x="210" y="52" fill="#C5D2DE" font-size="13" text-anchor="middle">оригинал или аналог → расчёт</text>
+        </svg>
+        <div class="cap">Вы присылаете позицию. Мы ищем её у поставщиков в Китае и считаем итоговую цену с доставкой.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="quiz">
+  <div class="wrap">
+    <h2>Короткий опрос для расчёта стоимости</h2>
+    <p class="lead">Три шага, около минуты. После отправки мы ответим в Telegram или позвоним.</p>
+
+    <div class="quiz" id="quizBox">
+      <form id="quizForm" data-kind="quiz" novalidate>
+        <div class="prog" aria-hidden="true"><i id="prog"></i></div>
+        <div class="small" id="stepLabel" style="margin-top:8px">Шаг 1 из 3</div>
+
+        <div class="qstep" data-step="1">
+          <div class="qt">Что нужно привезти?</div>
+          <div class="opts">
+            <label class="opt"><input type="checkbox" name="cat" value="направляющие и каретки"><span>Линейные направляющие и каретки</span></label>
+            <label class="opt"><input type="checkbox" name="cat" value="пневматика"><span>Пневматика: цилиндры, клапаны, ремкомплекты</span></label>
+            <label class="opt"><input type="checkbox" name="cat" value="подшипники"><span>Подшипники</span></label>
+            <label class="opt"><input type="checkbox" name="cat" value="вентиляторы"><span>Вентиляторы и охлаждение</span></label>
+            <label class="opt"><input type="checkbox" name="cat" value="электроника и приводы"><span>Электроника, модули, приводы</span></label>
+            <label class="opt"><input type="checkbox" name="cat" value="другое"><span>Другое</span></label>
+          </div>
+          <div class="row"><button class="btn btn--acc" type="button" data-next>Дальше</button></div>
+        </div>
+
+        <div class="qstep" data-step="2" hidden>
+          <div class="qt">Что известно о позиции?</div>
+          <label class="f">Бренд, артикул, количество
+            <textarea name="pos" maxlength="300" placeholder="Например: THK HSR25, каретка и рельс 1200 мм, 4 комплекта"></textarea>
+          </label>
+          <div class="qt" style="margin-top:20px;font-size:16px">Оригинал или аналог?</div>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="orig" value="только оригинал"><span>Только оригинал</span></label>
+            <label class="opt"><input type="radio" name="orig" value="аналог подойдёт" checked><span>Аналог подойдёт</span></label>
+            <label class="opt"><input type="radio" name="orig" value="посоветуйте"><span>Не знаю, посоветуйте</span></label>
+            <label class="opt"><input type="radio" name="orig" value="сравнить оба"><span>Покажите оба варианта</span></label>
+          </div>
+          <div class="row"><button class="btn btn--line" type="button" data-prev>Назад</button><button class="btn btn--acc" type="button" data-next>Дальше</button></div>
+        </div>
+
+        <div class="qstep" data-step="3" hidden>
+          <div class="qt">Куда прислать расчёт?</div>
+          <label class="f">Как к вам обращаться
+            <input type="text" name="name" maxlength="80" autocomplete="name">
+          </label>
+          <label class="f">Организация (необязательно)
+            <input type="text" name="org" maxlength="90" autocomplete="organization">
+          </label>
+          <label class="f">Telegram или телефон
+            <input type="text" name="contact" maxlength="40" placeholder="@username или +7 900 000 00 00" autocomplete="off">
+          </label>
+          <input class="trap" type="text" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <label class="check"><input type="checkbox" name="pd"><span>Согласен на обработку персональных данных по <a href="/kitay/policy/" target="_blank" rel="noopener">политике</a>.</span></label>
+          <div class="row"><button class="btn btn--line" type="button" data-prev>Назад</button><button class="btn btn--acc" type="submit" data-submit>Получить расчёт</button></div>
+        </div>
+
+        <div class="note" role="status" aria-live="polite"></div>
+      </form>
+
+      <div class="done" hidden>
+        <h3>Заявка принята</h3>
+        <p>Мы ответим в Telegram или по телефону в рабочее время. Если под рукой есть фото шильдика или детали, пришлите его в ответном сообщении, так расчёт будет точнее.</p>
+        <p class="small" style="margin-top:14px">Если ответа долго нет, напишите в <a href="https://t.me/Thukydides" target="_blank" rel="noopener">Telegram</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="background:#fff">
+  <div class="wrap">
+    <h2>Что чаще всего заказывают</h2>
+    <p class="lead">Примеры из наших заказов. Если нужной позиции здесь нет, всё равно присылайте, поищем.</p>
+    <div class="cards">
+      <div class="card"><h3>Линейные направляющие и каретки</h3><p>Рельсы, каретки, шарико-винтовые пары. Самая частая позиция, расходник при износе станка.</p><div class="brands">THK, HIWIN и аналоги</div></div>
+      <div class="card"><h3>Пневматика</h3><p>Цилиндры, регуляторы давления, датчики положения, ремкомплекты пневмоцилиндров.</p><div class="brands">SMC, Festo и аналоги</div></div>
+      <div class="card"><h3>Подшипники</h3><p>Радиальные, упорные, радиально-упорные, корпусные узлы.</p><div class="brands">FAG, UCP и аналоги</div></div>
+      <div class="card"><h3>Вентиляторы и охлаждение</h3><p>Осевые и радиальные вентиляторы для шкафов, приводов и станков.</p><div class="brands">Ebm-papst, Ziehl-Abegg и аналоги</div></div>
+      <div class="card"><h3>Энергоцепи и цепи</h3><p>Кабельные цепи, приводные цепи и звенья.</p><div class="brands">igus и аналоги</div></div>
+      <div class="card"><h3>Электроника и приводы</h3><p>Модули ввода-вывода, преобразователи, силовые модули, редукторы.</p><div class="brands">Siemens, SEW, Infineon и аналоги</div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Оригинал или аналог</h2>
+    <p class="lead">Оригинальная деталь иногда стоит в разы дороже и идёт месяцами. Аналог подходит не всегда, поэтому мы проверяем посадочные размеры и нагрузку до заказа.</p>
+    <div class="two">
+      <div class="card"><h3>Оригинал</h3><p>Берём, когда на оборудовании требования к бренду или аналог по характеристикам не проходит. В расчёте назовём цену и срок.</p></div>
+      <div class="card"><h3>Аналог</h3><p>Предложим, когда он закрывает задачу дешевле. Покажем разницу в цене и по каким параметрам детали совпадают, чтобы решение принимали вы.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="dark">
+  <div class="wrap">
+    <h2>Как это работает</h2>
+    <div class="steps">
+      <div class="step" style="background:#1B2D3C;border-color:#2E4A62"><h3>Заявка</h3><p>Вы присылаете артикул, фото или описание детали.</p></div>
+      <div class="step" style="background:#1B2D3C;border-color:#2E4A62"><h3>Поиск и расчёт</h3><p>Ищем у поставщиков в Китае, считаем цену, доставку и срок.</p></div>
+      <div class="step" style="background:#1B2D3C;border-color:#2E4A62"><h3>Согласование</h3><p>Вы выбираете вариант: оригинал, аналог или другое количество.</p></div>
+      <div class="step" style="background:#1B2D3C;border-color:#2E4A62"><h3>Закупка и доставка</h3><p>Выкупаем, отправляем в Россию и передаём вам. Документы согласуем по вашему заказу.</p></div>
+    </div>
+    <div class="cta"><a class="btn btn--acc" href="#quiz" data-go="quiz">Рассчитать стоимость</a></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Частые вопросы</h2>
+    <details><summary>Можно заказать одну позицию?</summary><p>Да, можно прислать на расчёт даже одну деталь. Что выгоднее, партия или штучный заказ, скажем в расчёте.</p></details>
+    <details><summary>Сколько идёт заказ?</summary><p>Срок зависит от детали, веса и способа доставки. Точный срок называем в расчёте по вашей позиции, общей цифры без артикула мы не обещаем.</p></details>
+    <details><summary>Что делать, если артикула нет?</summary><p>Пришлите фото шильдика и самой детали с двух сторон, размеры и название оборудования. По этому обычно удаётся подобрать позицию.</p></details>
+    <details><summary>Расчёт платный?</summary><p>Нет, расчёт по заявке бесплатный. Заказывать после него необязательно.</p></details>
+    <details><summary>Как с оплатой и документами?</summary><p>Условия оплаты и закрывающие документы согласуем по конкретному заказу после того, как вы выберете вариант.</p></details>
+  </div>
+</section>
+
+<section id="call" style="background:#fff">
+  <div class="wrap">
+    <h2>Нужен звонок?</h2>
+    <p class="lead">Оставьте Telegram или телефон, свяжемся в рабочее время.</p>
+    <div class="quiz" id="callBox" style="max-width:560px">
+      <form data-kind="call" novalidate>
+        <label class="f" style="margin-top:0">Как к вам обращаться
+          <input type="text" name="name" maxlength="80" autocomplete="name">
+        </label>
+        <label class="f">Telegram или телефон
+          <input type="text" name="contact" maxlength="40" placeholder="@username или +7 900 000 00 00" autocomplete="off">
+        </label>
+        <input class="trap" type="text" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label class="check"><input type="checkbox" name="pd"><span>Согласен на обработку персональных данных по <a href="/kitay/policy/" target="_blank" rel="noopener">политике</a>.</span></label>
+        <div class="row"><button class="btn btn--acc" type="submit" data-submit>Заказать звонок</button></div>
+        <div class="note" role="status" aria-live="polite"></div>
+      </form>
+      <div class="done" hidden>
+        <h3>Заявка принята</h3>
+        <p>Свяжемся в рабочее время.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="small">Самозанятый Фомичёв Сергей Тимофеевич, Москва, 2026. ИНН 072502035358.</div>
+    <div class="small"><a href="/kitay/policy/">Политика обработки данных</a> · <a href="https://t.me/Thukydides" target="_blank" rel="noopener">@Thukydides</a></div>
+    <div class="small">Сайт собирает обезличенную статистику посещений через cookie Яндекс.Метрики. Подробности в <a href="/kitay/policy/">политике</a>.</div>
+  </div>
+</footer>
+
+<!-- окно с чек-листом: открывается кнопкой и через 90 секунд -->
+<div class="modal" id="magnet" hidden role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="box">
+    <button class="x" type="button" data-close aria-label="Закрыть">×</button>
+    <div id="mForm">
+      <h3 id="mTitle" style="font-size:21px">Чек-лист: что указать в заявке, чтобы расчёт пришёл с первого раза</h3>
+      <p class="small" style="margin-top:8px">Оставьте Telegram или телефон, и чек-лист откроется сразу. Заодно примем заявку на расчёт, если она у вас есть.</p>
+      <form data-kind="magnet" novalidate>
+        <label class="f">Telegram или телефон
+          <input type="text" name="contact" maxlength="40" placeholder="@username или +7 900 000 00 00" autocomplete="off">
+        </label>
+        <input class="trap" type="text" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label class="check"><input type="checkbox" name="pd"><span>Согласен на обработку персональных данных по <a href="/kitay/policy/" target="_blank" rel="noopener">политике</a>.</span></label>
+        <div class="row"><button class="btn btn--acc" type="submit" data-submit>Открыть чек-лист</button></div>
+        <div class="note" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+    <div id="mDone" hidden>
+      <h3 style="font-size:21px">Чек-лист заявки</h3>
+      <ol class="cl">
+        <li>Бренд и полный артикул с шильдика, а не по памяти или из каталога.</li>
+        <li>Фото шильдика и самой детали с двух сторон.</li>
+        <li>Количество и можно ли брать партиями.</li>
+        <li>Что нужно: оригинал, аналог или «что дешевле при той же функции».</li>
+        <li>Где деталь стоит (станок, модель, узел): по этому проверяем, подойдёт ли аналог.</li>
+        <li>Город доставки и желаемый срок.</li>
+        <li>Организация и какие нужны документы: счёт, акт или УПД, НДС.</li>
+      </ol>
+      <p class="small" style="margin-top:14px"><b>Что удорожает закупку:</b> заказ по названию без артикула, аналог без проверки посадочных размеров, забытые вес и габариты, от них зависит доставка.</p>
+      <div class="row"><a class="btn btn--acc" href="#quiz" data-close data-go="quiz">Отправить позицию на расчёт</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=111830217', 'ym');
+
+    ym(111830217, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/111830217" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+
+<script>
+(function(){
+  "use strict";
+
+  var ENDPOINT = "https://lead-worker.sergfomichv.workers.dev";
+  var COUNTER = 111830217;
+  var TAG = "[КИТАЙ] ";
+  var started = false;      /* form_start: один раз на документ */
+  var sent = false;         /* после любой заявки всплывающее окно больше не показываем */
+
+  function goal(name){
+    try { if (typeof window.ym === "function") window.ym(COUNTER, "reachGoal", name); } catch (e) {}
+  }
+
+  document.addEventListener("click", function(e){
+    var a = e.target.closest ? e.target.closest("a[href*='t.me/']") : null;
+    if (a) goal("tg_click");
+  });
+
+  /* ---------- проверки контакта ---------- */
+  function digits(s){ return (s || "").replace(/\D/g, ""); }
+  function okPhone(v){
+    var d = digits(v);
+    if (d.length < 10 || d.length > 15) return false;
+    if (d === d.charAt(0).repeat(d.length)) return false;
+    return true;
+  }
+  function tgLogin(v){
+    var s = (v || "").trim().replace(/^https?:\/\//i, "").replace(/^t\.me\//i, "").replace(/^@/, "");
+    return /^[a-zA-Z][a-zA-Z0-9_]{3,30}[a-zA-Z0-9]$/.test(s) ? "@" + s : "";
+  }
+  /* одно поле: логин или телефон */
+  function parseContact(v){
+    var t = tgLogin(v);
+    if (t) return { tg: t, phone: "" };
+    if (okPhone(v)) return { tg: "", phone: v.trim() };
+    return null;
+  }
+
+  /* ---------- плавный переход к опросу ---------- */
+  [].slice.call(document.querySelectorAll("[data-go]")).forEach(function(a){
+    a.addEventListener("click", function(){
+      var box = document.getElementById("quizBox");
+      if (box) setTimeout(function(){ var f = box.querySelector("textarea,input[type=checkbox]"); if (f && f.type !== "checkbox") f.focus({preventScroll:true}); }, 400);
+    });
+  });
+
+  /* ---------- общая отправка ---------- */
+  function wireForm(form){
+    var wrap = form.parentNode;
+    var note = form.querySelector(".note");
+    var send = form.querySelector("[data-submit]");
+    var pd = form.querySelector("[name='pd']");
+    var kind = form.getAttribute("data-kind");
+
+    function say(t, cls){ note.textContent = t || ""; note.className = "note" + (cls ? " " + cls : ""); }
+    function lock(){ send.disabled = !pd.checked; }
+    pd.addEventListener("change", lock);
+    lock();
+
+    form.addEventListener("input", function(){
+      if (!started) { started = true; goal("form_start"); }
+    });
+
+    function val(n){ var el = form.querySelector("[name='" + n + "']"); return el ? el.value.trim() : ""; }
+
+    function buildTask(){
+      if (kind === "call") return TAG + "Заказать звонок";
+      if (kind === "magnet") return TAG + "Скачал чек-лист заявки";
+      var cats = [].slice.call(form.querySelectorAll("[name='cat']:checked")).map(function(c){ return c.value; });
+      var orig = form.querySelector("[name='orig']:checked");
+      var parts = [TAG + "Расчёт"];
+      if (cats.length) parts.push("Категории: " + cats.join(", "));
+      parts.push("Позиция: " + val("pos"));
+      if (orig) parts.push("Нужно: " + orig.value);
+      return parts.join(". ");
+    }
+
+    function accepted(){
+      sent = true;
+      goal("lead");
+      goal("kitay_" + kind);
+      if (kind === "magnet") {
+        document.getElementById("mForm").hidden = true;
+        document.getElementById("mDone").hidden = false;
+        return;
+      }
+      form.hidden = true;
+      var done = wrap.querySelector(".done");
+      if (done) { done.hidden = false; done.scrollIntoView({ block:"nearest" }); }
+    }
+
+    form.addEventListener("submit", function(e){
+      e.preventDefault();
+      var trap = form.querySelector("[name='site']");
+      if (trap && trap.value) { accepted(); return; }   /* бот: благодарим и ничего не шлём */
+
+      var c = parseContact(val("contact"));
+      var nm = form.querySelector("[name='name']");
+      if (nm && val("name").length < 2) { say("Напишите, как к вам обращаться.", "err"); nm.classList.add("bad"); nm.focus(); return; }
+      if (!c) {
+        var ci = form.querySelector("[name='contact']");
+        say("Оставьте Telegram (@username) или телефон с кодом страны, иначе ответить некуда.", "err");
+        ci.classList.add("bad"); ci.focus(); return;
+      }
+      if (!pd.checked) { say("Отметьте согласие на обработку данных.", "err"); return; }
+
+      var org = val("org");
+      var p = {
+        name: val("name") || "Без имени",
+        phone: c.phone,
+        tg: c.tg,
+        company: TAG + (org || "детали под заказ"),
+        task: buildTask(),
+        consent: true,
+        page: location.href
+      };
+
+      send.disabled = true;
+      say("Отправляю.");
+      fetch(ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(p)
+      }).then(function(r){
+        if (!r.ok) throw new Error("status " + r.status);
+        return r.json();
+      }).then(function(){
+        accepted();
+      }).catch(function(){
+        goal("lead_fallback");
+        send.disabled = false;
+        say("Не получилось отправить с сайта. Напишите в Telegram: t.me/Thukydides", "err");
+        if (!wrap.querySelector(".tglink")) {
+          var a = document.createElement("a");
+          a.className = "btn btn--line tglink";
+          a.href = "https://t.me/Thukydides";
+          a.target = "_blank"; a.rel = "noopener";
+          a.textContent = "Открыть чат в Telegram";
+          a.style.marginTop = "12px";
+          note.parentNode.appendChild(a);
+        }
+      });
+    });
+  }
+  [].slice.call(document.querySelectorAll("form[data-kind]")).forEach(wireForm);
+
+  /* ---------- шаги опроса ---------- */
+  (function(){
+    var form = document.getElementById("quizForm");
+    var steps = [].slice.call(form.querySelectorAll(".qstep"));
+    var prog = document.getElementById("prog");
+    var label = document.getElementById("stepLabel");
+    var note = form.querySelector(".note");
+    var cur = 0;
+
+    function show(i){
+      cur = i;
+      steps.forEach(function(s, k){ s.hidden = (k !== i); });
+      prog.style.width = ((i + 1) * 33.4) + "%";
+      label.textContent = "Шаг " + (i + 1) + " из 3";
+      note.textContent = ""; note.className = "note";
+      if (i > 0) goal("kitay_step" + (i + 1));
+    }
+    function err(t){ note.textContent = t; note.className = "note err"; }
+
+    [].slice.call(form.querySelectorAll("[data-next]")).forEach(function(b){
+      b.addEventListener("click", function(){
+        if (cur === 0 && !form.querySelector("[name='cat']:checked")) { err("Отметьте хотя бы один пункт."); return; }
+        if (cur === 1) {
+          var pos = form.querySelector("[name='pos']");
+          if (pos.value.trim().length < 3) { pos.classList.add("bad"); pos.focus(); err("Напишите бренд, артикул или хотя бы название детали."); return; }
+          pos.classList.remove("bad");
+        }
+        if (!started) { started = true; goal("form_start"); }
+        show(cur + 1);
+      });
+    });
+    [].slice.call(form.querySelectorAll("[data-prev]")).forEach(function(b){
+      b.addEventListener("click", function(){ show(cur - 1); });
+    });
+  })();
+
+  /* ---------- окно с чек-листом ---------- */
+  var modal = document.getElementById("magnet");
+  var lastFocus = null;
+  function openModal(){
+    if (!modal.hidden) return;
+    lastFocus = document.activeElement;
+    modal.hidden = false;
+    var f = modal.querySelector("input[name='contact']");
+    if (f && !document.getElementById("mForm").hidden) f.focus();
+  }
+  function closeModal(){
+    modal.hidden = true;
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  [].slice.call(document.querySelectorAll("[data-open='magnet']")).forEach(function(b){
+    b.addEventListener("click", openModal);
+  });
+  [].slice.call(modal.querySelectorAll("[data-close]")).forEach(function(b){
+    b.addEventListener("click", closeModal);
+  });
+  modal.addEventListener("click", function(e){ if (e.target === modal) closeModal(); });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape" && !modal.hidden) closeModal(); });
+
+  /* через 90 секунд, один раз за сессию, если человек ещё ничего не оставил */
+  var shown = false;
+  try { shown = sessionStorage.getItem("kitay_popup") === "1"; } catch (e) {}
+  if (!shown) {
+    setTimeout(function(){
+      if (sent || started) return;   /* уже что-то заполняет или отправил */
+      try { sessionStorage.setItem("kitay_popup", "1"); } catch (e) {}
+      openModal();
+    }, 90000);
+  }
+})();
+</script>
+</body>
+</html>

@@ -64,7 +64,11 @@ const RAZBOR = [
   ["/rca/mama/", "разбор: вечера"],
 ];
 
+/** Страница /kitay/: детали под заказ для Вадима. Только Telegram, без amoCRM. */
+const isKitay = (lead) => lead.page.indexOf("/kitay/") !== -1;
+
 function leadTitle(lead) {
+  if (isKitay(lead)) return "китай: детали под заказ";
   if (!isRazbor(lead)) return "проверка отдела продаж";
   // На /rca/agent/ тема сделки — сама задача, которую отдают агенту первой.
   if (lead.page.indexOf("/rca/agent/") !== -1) {
@@ -139,7 +143,7 @@ async function toTelegram(env, lead, amo) {
   if (lead.channels) lines.push("Переписка: " + esc(lead.channels));
   lines.push("Страница: " + esc(lead.page));
   lines.push("");
-  if (!amo) lines.push("amoCRM не подключена");
+  if (!amo) { if (!isKitay(lead)) lines.push("amoCRM не подключена"); }
   else if (amo.ok) lines.push("Сделка в amoCRM создана" + (amo.id ? ", номер " + amo.id : ""));
   else lines.push("Сделка в amoCRM НЕ создана: " + esc(amo.detail));
   lines.push("IP: " + esc(lead.ip) + " " + esc(lead.country));
@@ -197,7 +201,7 @@ export default {
     if (!byPhone && !byTg) return json({ ok: false, error: "phone" }, 400, origin);
     if (data.consent !== true) return json({ ok: false, error: "consent" }, 400, origin);
 
-    const amoOn = Boolean(env.AMO_SUBDOMAIN && env.AMO_TOKEN);
+    const amoOn = Boolean(env.AMO_SUBDOMAIN && env.AMO_TOKEN) && !isKitay(lead);
     let amo = null;
 
     if (amoOn) {
