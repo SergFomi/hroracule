@@ -32,6 +32,13 @@ section{padding:44px 0}
 .brand{font-weight:700;font-size:15px;letter-spacing:.01em}
 .top a.call{color:#fff;font-size:14px;border:1px solid rgba(255,255,255,.4);border-radius:8px;padding:8px 14px;text-decoration:none;white-space:nowrap}
 .top a.call:hover{background:rgba(255,255,255,.1)}
+.top .acts{display:flex;align-items:center;gap:14px}
+.top a.tel{color:#fff;font-weight:700;font-size:15px;text-decoration:none;white-space:nowrap}
+@media(max-width:639px){
+  .top a.call{display:none}
+  .top a.tel{border:1px solid rgba(255,255,255,.45);border-radius:8px;padding:8px 14px}
+  .brand .long{display:none}
+}
 
 /* кнопки */
 .btn{display:inline-block;border:0;border-radius:10px;padding:15px 24px;font:inherit;font-weight:700;font-size:16px;line-height:1.2;cursor:pointer;text-decoration:none;text-align:center}
@@ -98,6 +105,22 @@ input.bad,textarea.bad{border-color:#C2261A}
 .done p{margin-top:10px}
 .trap{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 
+/* условия и примеры */
+.terms{margin-top:16px;font-size:15px;font-weight:600;color:var(--steel)}
+.facts{display:grid;gap:14px;margin-top:28px}
+@media(min-width:640px){.facts{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:960px){.facts{grid-template-columns:repeat(4,1fr)}}
+.fact{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.fact b{display:block;font-size:22px;line-height:1.2;color:var(--ink)}
+.fact span{display:block;margin-top:8px;font-size:14px;color:#2A3946}
+.cases{margin-top:22px;display:grid;gap:8px}
+.case{display:grid;grid-template-columns:1fr 84px 128px;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+@media(max-width:639px){.case{grid-template-columns:1fr auto}.case .nm{grid-column:1/-1}}
+.case .nm{font-weight:600;font-size:15px}
+.case .qty{color:var(--mut);font-size:14px;white-space:nowrap;text-align:right}
+.case .st{font-size:13px;border-radius:999px;padding:3px 10px;white-space:nowrap;background:#E8EEF3;color:var(--steel);justify-self:end;text-align:center}
+.case .st.ok{background:#E3F3EA;color:var(--ok)}
+
 /* частые вопросы */
 details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-top:10px}
 summary{cursor:pointer;font-weight:700}
@@ -118,8 +141,11 @@ footer .small{margin-top:6px}
 
 <header class="top">
   <div class="wrap">
-    <div class="brand">Запчасти из Китая под заказ</div>
-    <a class="call" href="#call">Заказать звонок</a>
+    <div class="brand">Запчасти из Китая<span class="long"> под заказ</span></div>
+    <div class="acts">
+      <a class="tel" href="tel:+79220709061" data-tel>+7 922 070-90-61</a>
+      <a class="call" href="#call">Заказать звонок</a>
+    </div>
   </div>
 </header>
 
@@ -135,12 +161,15 @@ footer .small{margin-top:6px}
           <span class="chip">Для юрлиц и ИП</span>
           <span class="chip">Под артикул</span>
           <span class="chip">Оригинал или аналог</span>
+          <span class="chip">Работаем по договору</span>
           <span class="chip">Ответ в Telegram или по телефону</span>
         </div>
         <div class="cta">
           <a class="btn btn--acc" href="#quiz" data-go="quiz">Рассчитать стоимость</a>
           <button class="btn btn--line" type="button" data-open="magnet">Получить чек-лист заявки</button>
         </div>
+        <p class="terms">Заказ от 10 000 ₽ с НДС · предоплата 50% · срок от 2 недель · партия от 1 шт.</p>
+        <p class="small" style="margin-top:8px">Или позвоните: <a href="tel:+79220709061" data-tel>+7 922 070-90-61</a></p>
       </div>
       <div class="vis" aria-hidden="true">
         <svg viewBox="0 0 420 230" role="img" focusable="false">
@@ -192,9 +221,17 @@ footer .small{margin-top:6px}
 
         <div class="qstep" data-step="2" hidden>
           <div class="qt">Что известно о позиции?</div>
-          <label class="f">Бренд, артикул, количество
-            <textarea name="pos" maxlength="300" placeholder="Например: THK HSR25, каретка и рельс 1200 мм, 4 комплекта"></textarea>
+          <label class="f">Бренд и артикул
+            <textarea name="pos" maxlength="300" placeholder="Например: THK HSR25, каретка и рельс 1200 мм"></textarea>
           </label>
+          <div class="two" style="margin-top:0;gap:12px">
+            <label class="f">Количество
+              <input type="text" name="qty" maxlength="40" placeholder="Например: 4 комплекта" autocomplete="off">
+            </label>
+            <label class="f">Город доставки
+              <input type="text" name="city" maxlength="60" autocomplete="address-level2">
+            </label>
+          </div>
           <div class="qt" style="margin-top:20px;font-size:16px">Оригинал или аналог?</div>
           <div class="opts">
             <label class="opt"><input type="radio" name="orig" value="только оригинал"><span>Только оригинал</span></label>
@@ -207,7 +244,7 @@ footer .small{margin-top:6px}
 
         <div class="qstep" data-step="3" hidden>
           <div class="qt">Куда прислать расчёт?</div>
-          <label class="f">Как к вам обращаться
+          <label class="f">Как к вам обращаться (необязательно)
             <input type="text" name="name" maxlength="80" autocomplete="name">
           </label>
           <label class="f">Организация (необязательно)
@@ -217,7 +254,7 @@ footer .small{margin-top:6px}
             <input type="text" name="contact" maxlength="40" placeholder="@username или +7 900 000 00 00" autocomplete="off">
           </label>
           <input class="trap" type="text" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <label class="check"><input type="checkbox" name="pd"><span>Согласен на обработку персональных данных по <a href="/kitay/policy/" target="_blank" rel="noopener">политике</a>.</span></label>
+          <label class="check"><input type="checkbox" name="pd"><span>Согласен на обработку персональных данных (оператор ООО «НЕФТОН») по <a href="/kitay/policy/" target="_blank" rel="noopener">политике</a>.</span></label>
           <div class="row"><button class="btn btn--line" type="button" data-prev>Назад</button><button class="btn btn--acc" type="submit" data-submit>Получить расчёт</button></div>
         </div>
 
@@ -226,8 +263,8 @@ footer .small{margin-top:6px}
 
       <div class="done" hidden>
         <h3>Заявка принята</h3>
-        <p>Мы ответим в Telegram или по телефону в рабочее время. Если под рукой есть фото шильдика или детали, пришлите его в ответном сообщении, так расчёт будет точнее.</p>
-        <p class="small" style="margin-top:14px">Если ответа долго нет, напишите в <a href="https://t.me/Thukydides" target="_blank" rel="noopener">Telegram</a>.</p>
+        <p>Что дальше: ищем позицию у поставщиков, считаем цену с доставкой и срок, отвечаем в Telegram или по телефону в рабочее время. Если под рукой есть фото шильдика или детали, пришлите его в ответном сообщении, так расчёт будет точнее.</p>
+        <p class="small" style="margin-top:14px">Можно позвонить: <a href="tel:+79220709061" data-tel>+7 922 070-90-61</a>. Если ответа долго нет, напишите в <a href="https://t.me/Thukydides" target="_blank" rel="noopener">Telegram</a>.</p>
       </div>
     </div>
   </div>
@@ -245,6 +282,32 @@ footer .small{margin-top:6px}
       <div class="card"><h3>Энергоцепи и цепи</h3><p>Кабельные цепи, приводные цепи и звенья.</p><div class="brands">igus и аналоги</div></div>
       <div class="card"><h3>Электроника и приводы</h3><p>Модули ввода-вывода, преобразователи, силовые модули, редукторы.</p><div class="brands">Siemens, SEW, Infineon и аналоги</div></div>
     </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Что мы уже считали и закупали</h2>
+    <p class="lead">Реальные заявки ноября и декабря 2026 года. Позиции оставили как в заявках, имена заказчиков и цены убрали.</p>
+    <div class="facts">
+      <div class="fact"><b>50+</b><span>запросов на расчёт с октября 2026</span></div>
+      <div class="fact"><b>от 1 шт.</b><span>минимальная партия по договору</span></div>
+    </div>
+    <div class="cases">
+      <div class="case"><span class="nm">Ремкомплекты Elmo Rietschle 1022190104 и 1022180104</span><span class="qty">3 шт.</span><span class="st ok">заказ оформлен</span></div>
+      <div class="case"><span class="nm">Манометры Camozzi M043-P10WV, фильтры-редукторы ITALCO AC6003</span><span class="qty">9 и 3 шт.</span><span class="st ok">заказ оформлен</span></div>
+      <div class="case"><span class="nm">Насос RB-71D-4</span><span class="qty">1 шт.</span><span class="st ok">заказ оформлен</span></div>
+      <div class="case"><span class="nm">Ротационный пробоотборник, нержавеющая сталь 304, 1 м</span><span class="qty">1 шт.</span><span class="st ok">заказ оформлен</span></div>
+      <div class="case"><span class="nm">Каретки Bosch Rexroth R1624 422 20</span><span class="qty">4 шт.</span><span class="st">КП отправлено</span></div>
+      <div class="case"><span class="nm">Пневмоцилиндры NBPT SI 80x250-S</span><span class="qty">6 шт.</span><span class="st">КП отправлено</span></div>
+      <div class="case"><span class="nm">Пневмозахваты 3-кулачковые MHS3-50D-XBR01</span><span class="qty">3 шт.</span><span class="st">КП отправлено</span></div>
+      <div class="case"><span class="nm">Ремкомплект Enerpac P391K50</span><span class="qty">2 шт.</span><span class="st">КП отправлено</span></div>
+      <div class="case"><span class="nm">Станок для обжима РВД Samway P20HP</span><span class="qty">1 шт.</span><span class="st">КП отправлено</span></div>
+      <div class="case"><span class="nm">Гидравлический обжимной станок HYT-B81</span><span class="qty">1 шт.</span><span class="st">КП отправлено</span></div>
+      <div class="case"><span class="nm">Конденсатоотводчики XCPC XADV BC-FN</span><span class="qty">2 шт.</span><span class="st">КП отправлено</span></div>
+      <div class="case"><span class="nm">Мембранные муфты CD-34-45-10-14</span><span class="qty">2 шт.</span><span class="st">КП отправлено</span></div>
+    </div>
+    <p class="small" style="margin-top:16px">Для кого считали: нефтесервис и промышленные предприятия, среди них Шлюмберже (SLB), Рэдалит, ПетроАльянс СК.</p>
   </div>
 </section>
 
@@ -274,12 +337,26 @@ footer .small{margin-top:6px}
 
 <section>
   <div class="wrap">
+    <h2>Цена и условия</h2>
+    <p class="lead">Итоговую цену называем в расчёте по вашей позиции. Общие условия такие.</p>
+    <div class="facts">
+      <div class="fact"><b>от 10 000 ₽</b><span>стоимость заказа. Цены с НДС, доставка в расчёте</span></div>
+      <div class="fact"><b>50% вперёд</b><span>предоплата любым удобным способом, остальное по договору</span></div>
+      <div class="fact"><b>от 1 штуки</b><span>минимальная партия по договору</span></div>
+      <div class="fact"><b>от 2 недель</b><span>срок. Точный срок зависит от позиции, называем в расчёте</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
     <h2>Частые вопросы</h2>
-    <details><summary>Можно заказать одну позицию?</summary><p>Да, можно прислать на расчёт даже одну деталь. Что выгоднее, партия или штучный заказ, скажем в расчёте.</p></details>
-    <details><summary>Сколько идёт заказ?</summary><p>Срок зависит от детали, веса и способа доставки. Точный срок называем в расчёте по вашей позиции, общей цифры без артикула мы не обещаем.</p></details>
+    <details><summary>Можно заказать одну позицию?</summary><p>Да. Минимальная партия по договору одна штука. Что выгоднее, партия или штучный заказ, скажем в расчёте.</p></details>
+    <details><summary>Сколько идёт заказ?</summary><p>От 2 недель. Срок зависит от детали, наличия у поставщика, веса и способа доставки. Точный срок называем в расчёте по вашей позиции.</p></details>
     <details><summary>Что делать, если артикула нет?</summary><p>Пришлите фото шильдика и самой детали с двух сторон, размеры и название оборудования. По этому обычно удаётся подобрать позицию.</p></details>
     <details><summary>Расчёт платный?</summary><p>Нет, расчёт по заявке бесплатный. Заказывать после него необязательно.</p></details>
-    <details><summary>Как с оплатой и документами?</summary><p>Условия оплаты и закрывающие документы согласуем по конкретному заказу после того, как вы выберете вариант.</p></details>
+    <details><summary>Как с оплатой и документами?</summary><p>Работаем по договору. Предоплата 50% любым удобным способом, остальное по условиям договора. Цены с НДС. Закрывающие документы оформляем по вашему заказу.</p></details>
+    <details><summary>Работаете с частными лицами?</summary><p>Нет, мы работаем с организациями и ИП по договору.</p></details>
   </div>
 </section>
 
@@ -289,14 +366,14 @@ footer .small{margin-top:6px}
     <p class="lead">Оставьте Telegram или телефон, свяжемся в рабочее время.</p>
     <div class="quiz" id="callBox" style="max-width:560px">
       <form data-kind="call" novalidate>
-        <label class="f" style="margin-top:0">Как к вам обращаться
+        <label class="f" style="margin-top:0">Как к вам обращаться (необязательно)
           <input type="text" name="name" maxlength="80" autocomplete="name">
         </label>
         <label class="f">Telegram или телефон
           <input type="text" name="contact" maxlength="40" placeholder="@username или +7 900 000 00 00" autocomplete="off">
         </label>
         <input class="trap" type="text" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <label class="check"><input type="checkbox" name="pd"><span>Согласен на обработку персональных данных по <a href="/kitay/policy/" target="_blank" rel="noopener">политике</a>.</span></label>
+        <label class="check"><input type="checkbox" name="pd"><span>Согласен на обработку персональных данных (оператор ООО «НЕФТОН») по <a href="/kitay/policy/" target="_blank" rel="noopener">политике</a>.</span></label>
         <div class="row"><button class="btn btn--acc" type="submit" data-submit>Заказать звонок</button></div>
         <div class="note" role="status" aria-live="polite"></div>
       </form>
@@ -313,13 +390,13 @@ footer .small{margin-top:6px}
 <footer>
   <div class="wrap">
     <div class="small">ООО «НЕФТОН», ИНН 7203518753, КПП 720301001, ОГРН 1217200006264.</div>
-    <div class="small">625035, г. Тюмень, ул. Седова, д. 55, кв. 52 · <a href="mailto:neftontyumen@gmail.com">neftontyumen@gmail.com</a></div>
+    <div class="small">625035, г. Тюмень, ул. Седова, д. 55, кв. 52 · <a href="tel:+79220709061" data-tel>+7 922 070-90-61</a> · <a href="mailto:neftontyumen@gmail.com">neftontyumen@gmail.com</a></div>
     <div class="small"><a href="/kitay/policy/">Политика обработки данных</a></div>
     <div class="small">Сайт собирает обезличенную статистику посещений через cookie Яндекс.Метрики. Подробности в <a href="/kitay/policy/">политике</a>.</div>
   </div>
 </footer>
 
-<!-- окно с чек-листом: открывается кнопкой и через 90 секунд -->
+<!-- окно с чек-листом: открывается только по кнопке, само не всплывает -->
 <div class="modal" id="magnet" hidden role="dialog" aria-modal="true" aria-labelledby="mTitle">
   <div class="box">
     <button class="x" type="button" data-close aria-label="Закрыть">×</button>
@@ -331,7 +408,7 @@ footer .small{margin-top:6px}
           <input type="text" name="contact" maxlength="40" placeholder="@username или +7 900 000 00 00" autocomplete="off">
         </label>
         <input class="trap" type="text" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <label class="check"><input type="checkbox" name="pd"><span>Согласен на обработку персональных данных по <a href="/kitay/policy/" target="_blank" rel="noopener">политике</a>.</span></label>
+        <label class="check"><input type="checkbox" name="pd"><span>Согласен на обработку персональных данных (оператор ООО «НЕФТОН») по <a href="/kitay/policy/" target="_blank" rel="noopener">политике</a>.</span></label>
         <div class="row"><button class="btn btn--acc" type="submit" data-submit>Открыть чек-лист</button></div>
         <div class="note" role="status" aria-live="polite"></div>
       </form>
@@ -375,7 +452,6 @@ footer .small{margin-top:6px}
   var COUNTER = 111830217;
   var TAG = "[КИТАЙ] ";
   var started = false;      /* form_start: один раз на документ */
-  var sent = false;         /* после любой заявки всплывающее окно больше не показываем */
 
   function goal(name){
     try { if (typeof window.ym === "function") window.ym(COUNTER, "reachGoal", name); } catch (e) {}
@@ -384,6 +460,8 @@ footer .small{margin-top:6px}
   document.addEventListener("click", function(e){
     var a = e.target.closest ? e.target.closest("a[href*='t.me/']") : null;
     if (a) goal("tg_click");
+    var t = e.target.closest ? e.target.closest("a[href^='tel:']") : null;
+    if (t) goal("tel_click");
   });
 
   /* ---------- проверки контакта ---------- */
@@ -441,12 +519,13 @@ footer .small{margin-top:6px}
       var parts = [TAG + "Расчёт"];
       if (cats.length) parts.push("Категории: " + cats.join(", "));
       parts.push("Позиция: " + val("pos"));
+      if (val("qty")) parts.push("Кол-во: " + val("qty"));
+      if (val("city")) parts.push("Город: " + val("city"));
       if (orig) parts.push("Нужно: " + orig.value);
       return parts.join(". ");
     }
 
     function accepted(){
-      sent = true;
       goal("lead");
       goal("kitay_" + kind);
       if (kind === "magnet") {
@@ -465,8 +544,6 @@ footer .small{margin-top:6px}
       if (trap && trap.value) { accepted(); return; }   /* бот: благодарим и ничего не шлём */
 
       var c = parseContact(val("contact"));
-      var nm = form.querySelector("[name='name']");
-      if (nm && val("name").length < 2) { say("Напишите, как к вам обращаться.", "err"); nm.classList.add("bad"); nm.focus(); return; }
       if (!c) {
         var ci = form.querySelector("[name='contact']");
         say("Оставьте Telegram (@username) или телефон с кодом страны, иначе ответить некуда.", "err");
@@ -573,16 +650,6 @@ footer .small{margin-top:6px}
   modal.addEventListener("click", function(e){ if (e.target === modal) closeModal(); });
   document.addEventListener("keydown", function(e){ if (e.key === "Escape" && !modal.hidden) closeModal(); });
 
-  /* через 90 секунд, один раз за сессию, если человек ещё ничего не оставил */
-  var shown = false;
-  try { shown = sessionStorage.getItem("kitay_popup") === "1"; } catch (e) {}
-  if (!shown) {
-    setTimeout(function(){
-      if (sent || started) return;   /* уже что-то заполняет или отправил */
-      try { sessionStorage.setItem("kitay_popup", "1"); } catch (e) {}
-      openModal();
-    }, 90000);
-  }
 })();
 </script>
 </body>
