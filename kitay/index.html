@@ -637,7 +637,7 @@ html.nofx .rv{opacity:1!important;transform:none!important}
   <a class="pill__cta" href="#quiz" data-go="quiz"><span>+</span>Рассчитать</a>
 </nav>
 
-<!-- окно с чек-листом: открывается только по кнопке, само не всплывает -->
+<!-- окно с чек-листом: открывается кнопкой и через 90 секунд -->
 <div class="modal" id="magnet" hidden role="dialog" aria-modal="true" aria-labelledby="mTitle">
   <div class="box">
     <button class="x" type="button" data-close aria-label="Закрыть">×</button>
@@ -693,6 +693,7 @@ html.nofx .rv{opacity:1!important;transform:none!important}
   var COUNTER = 111830217;
   var TAG = "[КИТАЙ] ";
   var started = false;      /* form_start: один раз на документ */
+  var sent = false;         /* заявка уже принята: окно больше не показываем */
 
   function goal(name){
     try { if (typeof window.ym === "function") window.ym(COUNTER, "reachGoal", name); } catch (e) {}
@@ -767,6 +768,7 @@ html.nofx .rv{opacity:1!important;transform:none!important}
     }
 
     function accepted(){
+      sent = true;
       goal("lead");
       goal("kitay_" + kind);
       if (kind === "magnet") {
@@ -891,6 +893,16 @@ html.nofx .rv{opacity:1!important;transform:none!important}
   modal.addEventListener("click", function(e){ if (e.target === modal) closeModal(); });
   document.addEventListener("keydown", function(e){ if (e.key === "Escape" && !modal.hidden) closeModal(); });
 
+  /* через 90 секунд, один раз за сессию, если человек ещё ничего не оставил и не вводит */
+  var shown = false;
+  try { shown = sessionStorage.getItem("kitay_popup") === "1"; } catch (e) {}
+  if (!shown) {
+    setTimeout(function(){
+      if (sent || started) return;
+      try { sessionStorage.setItem("kitay_popup", "1"); } catch (e) {}
+      openModal();
+    }, 90000);
+  }
 })();
 </script>
 
